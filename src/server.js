@@ -9,5 +9,5 @@ http.createServer((req, res) => {
     return res.end(JSON.stringify({ total: total(items) }));
   }
   res.setHeader('content-type', 'text/html');
-  res.end(`<h1>Shop</h1><p>Test account key: ${account}</p><form action="/total"><input name="items" value='[{"price":2,"count":3}]'><button>Total</button></form>`);
+  res.end(`<h1>Shop</h1><p>Test account key: ${account}</p><form action="/total"><input name="items" value='[{"price":2,"count":3}]'><button>Show total</button></form>`);
 }).listen(3000);
