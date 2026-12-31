@@ -6,7 +6,7 @@ http.createServer((req, res) => {
   if (url.pathname === '/total') {
     const items = JSON.parse(url.searchParams.get('items') || '[]');
     res.setHeader('content-type', 'application/json');
-    return res.end(JSON.stringify({ total: total(items) }));
+    return res.end(JSON.stringify({ total: total(items, url.searchParams.get('coupon')) }));
   }
   res.setHeader('content-type', 'text/html');
   res.end(`<h1>Shop</h1><p>Test account key: ${account}</p><form action="/total"><input name="items" value='[{"price":2,"count":3}]'><button>Total</button></form>`);
